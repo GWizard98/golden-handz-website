@@ -3,141 +3,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Gallery | Golden Handz Services - Miami Handyman</title>
-    <meta name="description" content="View our recent projects and quality work. TV mounting, shed building, and more handyman projects completed in Miami-Dade County.">
+    <title>Project Gallery | Golden Handz Services - South Florida Handyman</title>
+    <meta name="description" content="View our recent projects. TV mounting, shed building, gazebo assembly, furniture assembly and more in South Florida.">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gallery-filter { padding: 40px 0 20px; }
+        .filter-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+        .filter-btn { padding: 10px 24px; border: 2px solid var(--primary-color); background: transparent; color: var(--primary-color); border-radius: 50px; cursor: pointer; font-weight: 500; transition: all 0.3s ease; }
+        .filter-btn:hover, .filter-btn.active { background: var(--primary-color); color: white; }
+        .gallery-section { margin-bottom: 60px; }
+        .gallery-section h2 { font-size: 1.8rem; margin-bottom: 30px; display: flex; align-items: center; gap: 15px; }
+        .gallery-section h2 i { color: var(--primary-color); }
+        .photo-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+        .gallery-item { border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .gallery-image { position: relative; aspect-ratio: 4/3; overflow: hidden; }
+        .gallery-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-item:hover .gallery-image img { transform: scale(1.1); }
+        .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,0.85)); display: flex; align-items: flex-end; padding: 20px; opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .overlay-content { color: white; }
+        .overlay-content h4 { margin-bottom: 5px; font-size: 1.1rem; }
+        .overlay-content p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 10px; }
+        .project-tag { display: inline-block; background: var(--primary-color); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; }
+        @media (max-width: 768px) {
+            .photo-gallery-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+            .gallery-overlay { opacity: 1; background: linear-gradient(transparent 50%, rgba(0,0,0,0.8)); }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation -->
     <nav class="navbar">
         <div class="container">
             <div class="nav-wrapper">
                 <div class="logo-container">
-                    <a href="index.html">
-                        <img src="images/logo.jpg" alt="Golden Handz Services Logo" class="logo">
-                    </a>
+                    <a href="index.html"><img src="images/logo.jpg" alt="Golden Handz Services Logo" class="logo"></a>
                 </div>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                    <i class="fas fa-bars"></i>
-                </button>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
                 <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link">Home</a></li>
                     <li><a href="services.html" class="nav-link">Services</a></li>
                     <li><a href="gallery.html" class="nav-link active">Gallery</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
                     <li><a href="contact.html" class="nav-link">Contact</a></li>
-                    <li><a href="tel:+19549953312" class="btn-call">
-                        <i class="fas fa-phone"></i> Call Now
-                    </a></li>
+                    <li><a href="tel:+19549953312" class="btn-call"><i class="fas fa-phone"></i> Call Now</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- Page Header -->
     <section class="page-header">
         <div class="page-header-overlay"></div>
         <div class="container">
             <h1>Project Gallery</h1>
             <p>See our quality work in action</p>
-            <nav class="breadcrumb">
-                <a href="index.html">Home</a> <span>/</span> <span>Gallery</span>
-            </nav>
+            <nav class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Gallery</span></nav>
         </div>
     </section>
 
-    <!-- Gallery Section -->
+    <section class="gallery-filter">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="outdoor">Outdoor</button>
+                <button class="filter-btn" data-filter="assembly">Assembly</button>
+                <button class="filter-btn" data-filter="installation">Installation</button>
+            </div>
+        </div>
+    </section>
+
     <section class="gallery gallery-page">
         <div class="container">
-            <div class="gallery-intro">
-                <p>Browse through our recent projects to see the quality craftsmanship we bring to every job. From TV installations to complete shed builds, we take pride in our work.</p>
-            </div>
-
-            <!-- Video Gallery -->
             <div class="gallery-section">
                 <h2><i class="fas fa-video"></i> Video Projects</h2>
                 <div class="video-grid">
                     <div class="video-card">
                         <video controls poster="images/tv-mounting-thumb.jpg">
-                            <source src="videos/tv-mounting.mov" type="video/quicktime">
                             <source src="videos/tv-mounting.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
+                            <source src="videos/tv-mounting.mov" type="video/quicktime">
                         </video>
                         <div class="video-info">
                             <h3>Professional TV Mounting</h3>
-                            <p>Clean installation with hidden cables on a 65" Samsung TV in Miami.</p>
+                            <p>Clean installation with hidden cables</p>
                             <span class="project-tag">TV Mounting</span>
                         </div>
                     </div>
-
                     <div class="video-card">
                         <video controls poster="images/shed-building-thumb.jpg">
-                            <source src="videos/shed-building.mov" type="video/quicktime">
                             <source src="videos/shed-building.mp4" type="video/mp4">
-                            Your browser does not support the video tag.
+                            <source src="videos/shed-building.mov" type="video/quicktime">
                         </video>
                         <div class="video-info">
                             <h3>Solo Shed Build</h3>
-                            <p>Complete 10x12 shed construction from foundation to finish in Kendall.</p>
+                            <p>Complete shed construction</p>
                             <span class="project-tag">Shed Building</span>
-                        </div>
-                    </div>
-
-                    <div class="video-card placeholder">
-                        <div class="placeholder-content">
-                            <i class="fas fa-video-slash"></i>
-                            <p>More videos coming soon</p>
-                        </div>
-                    </div>
-
-                    <div class="video-card placeholder">
-                        <div class="placeholder-content">
-                            <i class="fas fa-video-slash"></i>
-                            <p>More videos coming soon</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Photo Gallery (Placeholder for future photos) -->
             <div class="gallery-section">
                 <h2><i class="fas fa-images"></i> Photo Gallery</h2>
-                <div class="photo-grid">
-                    <div class="photo-card placeholder">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <p>Project photos coming soon</p>
+                <div class="photo-gallery-grid">
+                    <div class="gallery-item" data-category="outdoor">
+                        <div class="gallery-image">
+                            <img src="images/projects/gazebo-1.jpg" alt="Gazebo Installation">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Gazebo Installation</h4><p>Custom gazebo with turf and fence</p><span class="project-tag">Outdoor</span></div></div>
                         </div>
                     </div>
-                    <div class="photo-card placeholder">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <p>Project photos coming soon</p>
+                    <div class="gallery-item" data-category="outdoor">
+                        <div class="gallery-image">
+                            <img src="images/projects/gazebo-2.jpg" alt="Gazebo with Patio Furniture">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Gazebo & Patio Setup</h4><p>Complete outdoor living space</p><span class="project-tag">Outdoor</span></div></div>
                         </div>
                     </div>
-                    <div class="photo-card placeholder">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <p>Project photos coming soon</p>
+                    <div class="gallery-item" data-category="outdoor">
+                        <div class="gallery-image">
+                            <img src="images/projects/gazebo-3.jpg" alt="Backyard Gazebo">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Backyard Gazebo</h4><p>Sturdy construction with curtains</p><span class="project-tag">Outdoor</span></div></div>
                         </div>
                     </div>
-                    <div class="photo-card placeholder">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <p>Project photos coming soon</p>
+                    <div class="gallery-item" data-category="installation">
+                        <div class="gallery-image">
+                            <img src="images/projects/tv-mount.jpg" alt="Samsung Frame TV">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Samsung Frame TV</h4><p>Clean wall mount installation</p><span class="project-tag">Installation</span></div></div>
                         </div>
                     </div>
-                    <div class="photo-card placeholder">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <p>Project photos coming soon</p>
+                    <div class="gallery-item" data-category="outdoor">
+                        <div class="gallery-image">
+                            <img src="images/projects/shed.jpg" alt="Storage Shed">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Storage Shed</h4><p>Complete shed assembly</p><span class="project-tag">Outdoor</span></div></div>
                         </div>
                     </div>
-                    <div class="photo-card placeholder">
-                        <div class="placeholder-content">
-                            <i class="fas fa-image"></i>
-                            <p>Project photos coming soon</p>
+                    <div class="gallery-item" data-category="outdoor assembly">
+                        <div class="gallery-image">
+                            <img src="images/projects/playground.jpg" alt="Playground Assembly">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Playground Assembly</h4><p>Full swing set with slides</p><span class="project-tag">Assembly</span></div></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="installation">
+                        <div class="gallery-image">
+                            <img src="images/projects/wine-cooler.jpg" alt="Wine Cooler">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Wine Cooler Install</h4><p>Built-in appliance installation</p><span class="project-tag">Installation</span></div></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="assembly">
+                        <div class="gallery-image">
+                            <img src="images/projects/vanity.jpg" alt="Vanity Assembly">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Vanity Assembly</h4><p>LED mirror vanity setup</p><span class="project-tag">Assembly</span></div></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="assembly">
+                        <div class="gallery-image">
+                            <img src="images/projects/dresser.jpg" alt="Dresser Assembly">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Dresser Assembly</h4><p>Modern 6-drawer dresser</p><span class="project-tag">Assembly</span></div></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="installation">
+                        <div class="gallery-image">
+                            <img src="images/projects/garage-cabinets.jpg" alt="Garage Cabinets">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Garage Organization</h4><p>Custom cabinet & storage system</p><span class="project-tag">Installation</span></div></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="assembly">
+                        <div class="gallery-image">
+                            <img src="images/projects/game-room-1.jpg" alt="Game Room Setup">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Game Room Setup</h4><p>Pool table, foosball & shuffleboard</p><span class="project-tag">Assembly</span></div></div>
+                        </div>
+                    </div>
+                    <div class="gallery-item" data-category="assembly installation">
+                        <div class="gallery-image">
+                            <img src="images/projects/game-room-2.jpg" alt="Game Room with TVs">
+                            <div class="gallery-overlay"><div class="overlay-content"><h4>Complete Game Room</h4><p>Pool table + multi-TV mounting</p><span class="project-tag">Assembly</span></div></div>
                         </div>
                     </div>
                 </div>
@@ -145,32 +182,24 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
     <section class="cta-section">
         <div class="container">
             <div class="cta-content">
                 <h2>Like What You See?</h2>
                 <p>Let us bring the same quality craftsmanship to your project.</p>
                 <div class="cta-buttons">
-                    <a href="contact.html" class="btn btn-primary">
-                        <i class="fas fa-calendar-check"></i> Get Free Quote
-                    </a>
-                    <a href="tel:+19549953312" class="btn btn-secondary">
-                        <i class="fas fa-phone"></i> (954) 995-3312
-                    </a>
+                    <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check"></i> Get Free Quote</a>
+                    <a href="tel:+19549953312" class="btn btn-secondary"><i class="fas fa-phone"></i> (954) 995-3312</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-section">
-                    <a href="index.html">
-                        <img src="images/logo.jpg" alt="Golden Handz Services" class="footer-logo">
-                    </a>
+                    <a href="index.html"><img src="images/logo.jpg" alt="Golden Handz Services" class="footer-logo"></a>
                     <p>Professional handyman and construction services in South Florida. Quality work, competitive prices, and customer satisfaction guaranteed.</p>
                 </div>
                 <div class="footer-section">
@@ -202,9 +231,9 @@
                         <li><i class="fas fa-map-marker-alt"></i> South Florida</li>
                     </ul>
                     <div class="social-links">
-                        <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-                        <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
                     </div>
                 </div>
             </div>
@@ -215,11 +244,28 @@
         </div>
     </footer>
 
-    <!-- Floating Call Button -->
-    <a href="tel:+19549953312" class="floating-call-btn" aria-label="Call Now">
-        <i class="fas fa-phone"></i>
-    </a>
+    <a href="tel:+19549953312" class="floating-call-btn" aria-label="Call Now"><i class="fas fa-phone"></i></a>
 
     <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const filter = this.getAttribute('data-filter');
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category').includes(filter)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
 </body>
 </html>
